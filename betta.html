@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>斗鱼 - 异宠科普网</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-left">
+                <button class="back-button" onclick="window.history.back()">
+                    <i class="fas fa-arrow-left"></i> 返回
+                </button>
+                <div class="logo">
+                    <a href="index.html">异宠科普网</a>
+                </div>
+            </div>
+            <div class="navbar-center">
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="搜索异宠...">
+                    <button id="search-btn" class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+            <div class="navbar-right">
+                <ul class="nav-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="index.html#pets">异宠介绍</a></li>
+                    <li><a href="login.html">登录</a></li>
+                    <li><a href="register.html">注册</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 异宠详情区域 -->
+    <section class="pet-detail-section">
+        <div class="container">
+            <!-- 顶部：图片 + 名字 -->
+            <div class="pet-detail-top">
+                <div class="pet-detail-image">
+                    <img src="images/betta.jpg" alt="斗鱼">
+                </div>
+                <div class="pet-detail-name">
+                    <h1>斗鱼</h1>
+                    <p>Betta Fish</p>
+                    <button class="btn" onclick="playPetDetailVoice()">
+                        <i class="fas fa-volume-up"></i> 朗读介绍
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 下方：介绍内容 -->
+            <div class="pet-detail-info-box">
+                <div class="pet-detail-info">
+                    <h2>基本信息</h2>
+                    <ul class="info-list">
+                        <li><strong>学名：</strong>Betta splendens</li>
+                        <li><strong>原产地：</strong>泰国、马来西亚、新加坡等地区</li>
+                        <li><strong>体型：</strong>成体全长约6-8厘米</li>
+                        <li><strong>寿命：</strong>人工饲养下可达2-3年</li>
+                        <li><strong>习性：</strong>水生，喜欢栖息在稻田和缓慢流动的水域中</li>
+                    </ul>
+                    
+                    <h2>饲养环境</h2>
+                    <p>斗鱼需要一个清洁、温暖的水生环境。建议使用至少20升的水族箱，水温保持在24-28℃之间。水族箱内需要提供足够的空间让斗鱼活动，以及一些植物和 hiding places，让它们有安全感。</p>
+                    <p>此外，斗鱼对水质要求较高，需要定期更换水，保持水质清洁。</p>
+                    
+                    <h2>饮食</h2>
+                    <p>斗鱼是肉食性动物，主要以小型水生动物为食。人工饲养下，可以喂食专用的斗鱼饲料，以及红虫、丰年虾等。</p>
+                    <p>为了保证营养均衡，建议定期在食物中添加维生素和矿物质。</p>
+                    
+                    <h2>护理技巧</h2>
+                    <ul class="care-tips">
+                        <li>保持饲养环境的清洁，定期更换水</li>
+                        <li>提供充足的氧气，可以使用气泵</li>
+                        <li>定期检查斗鱼的健康状况，注意观察是否有异常行为或症状</li>
+                        <li>斗鱼好斗，不建议与其他斗鱼或小型鱼类混养</li>
+                        <li>如果斗鱼出现拒食、精神萎靡等症状，应及时咨询兽医</li>
+                    </ul>
+                    
+                    <h2>特点</h2>
+                    <p>斗鱼是一种非常受欢迎的热带淡水鱼，它们外观美丽，颜色鲜艳，鳍大而华丽。斗鱼的性格好斗，尤其是雄性斗鱼，它们会为了领地和配偶而激烈争斗。此外，斗鱼还有一种独特的行为，当它们感到威胁时，会展开鳍和鳃盖，展示自己的美丽，以吓退敌人。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>异宠科普网</h3>
+                    <p>探索奇妙的异宠世界，了解各种异宠的特点、饲养知识和护理技巧。</p>
+                </div>
+                <div class="footer-links">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="index.html#pets">异宠介绍</a></li>
+                        <li><a href="login.html">登录</a></li>
+                        <li><a href="register.html">注册</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>联系我们</h4>
+                    <p><i class="fas fa-envelope"></i> contact@petpedia.com</p>
+                    <p><i class="fas fa-phone"></i> 123-456-7890</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 异宠科普网. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // 全局语音对象
+        let detailSpeechInstance = null;
+
+        // 播放宠物详情语音
+        function playPetDetailVoice() {
+            if ('speechSynthesis' in window) {
+                // 停止之前的语音
+                if (detailSpeechInstance) {
+                    speechSynthesis.cancel();
+                }
+                
+                const content = document.querySelector('.pet-detail-info').textContent;
+                const utterance = new SpeechSynthesisUtterance(content);
+                utterance.lang = 'zh-CN';
+                utterance.rate = 1;
+                utterance.pitch = 1;
+                utterance.volume = 1;
+                
+                detailSpeechInstance = utterance;
+                speechSynthesis.speak(utterance);
+                
+                // 更新按钮状态
+                const button = event.target.closest('button');
+                if (button) {
+                    button.innerHTML = '<i class="fas fa-pause"></i> 暂停朗读';
+                    button.onclick = function() {
+                        pausePetDetailVoice();
+                    };
+                }
+            } else {
+                alert('您的浏览器不支持语音合成功能');
+            }
+        }
+
+        // 暂停宠物详情语音
+        function pausePetDetailVoice() {
+            if ('speechSynthesis' in window) {
+                speechSynthesis.cancel();
+                
+                // 更新按钮状态
+                const button = event.target.closest('button');
+                if (button) {
+                    button.innerHTML = '<i class="fas fa-volume-up"></i> 朗读介绍';
+                    button.onclick = function() {
+                        playPetDetailVoice();
+                    };
+                }
+            }
+        }
+    </script>
+</body>
+</html>

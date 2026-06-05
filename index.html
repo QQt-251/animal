@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>异宠科普网</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-left">
+                <div class="logo">
+                    <a href="index.html">异宠科普网</a>
+                </div>
+            </div>
+            <div class="navbar-center">
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="搜索异宠...">
+                    <button id="search-btn" class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+            <div class="navbar-right">
+                <ul class="nav-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="#pets">异宠介绍</a></li>
+                    <li id="login-item"><a href="login.html" id="login-link">登录</a></li>
+                    <li id="register-item"><a href="register.html" id="register-link">注册</a></li>
+                    <li id="profile-item" style="display: none;"><a href="profile.html" id="profile-link">个人中心</a></li>
+                    <li id="logout-item" style="display: none;"><a href="#" id="logout-link" onclick="handleLogout()">退出登录</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section class="hero">
+        <div class="container">
+            <h1>探索奇妙的异宠世界</h1>
+            <p>了解各种异宠的特点、饲养知识和护理技巧</p>
+            <a href="#pets" class="btn">开始探索</a>
+        </div>
+    </section>
+
+    <!-- 异宠展示区域 -->
+    <section id="pets" class="pets-section">
+        <div class="container">
+            <h2>异宠种类</h2>
+            <div class="pets-grid">
+                <!-- 豹纹守宫 -->
+                <div class="pet-card">
+                    <div class="pet-image">
+                        <img src="images/leopard-gecko.png" alt="豹纹守宫">
+                    </div>
+                    <h3>豹纹守宫</h3>
+                    <p>豹纹守宫是一种小型蜥蜴，因其身上的豹纹图案而得名。它们性格温顺，易于饲养，是适合初学者的爬行动物宠物。</p>
+                    <a href="leopard-gecko.html" class="btn btn-sm">了解更多</a>
+                </div>
+
+                <!-- 鬃狮蜥 -->
+                <div class="pet-card">
+                    <div class="pet-image">
+                        <img src="images/bearded-dragon.jpg" alt="鬃狮蜥">
+                    </div>
+                    <h3>鬃狮蜥</h3>
+                    <p>鬃狮蜥是一种来自澳大利亚的蜥蜴，以其颈部的鬃毛状皮肤而闻名。它们性格温和，适应性强，是受欢迎的爬行动物宠物。</p>
+                    <a href="bearded-dragon.html" class="btn btn-sm">了解更多</a>
+                </div>
+
+                <!-- 玉米蛇 -->
+                <div class="pet-card">
+                    <div class="pet-image">
+                        <img src="images/corn-snake.jpg" alt="玉米蛇">
+                    </div>
+                    <h3>玉米蛇</h3>
+                    <p>玉米蛇是一种无毒蛇，因其身上的玉米状斑纹而得名。它们性格温顺，易于饲养，是适合初学者的蛇类宠物。</p>
+                    <a href="corn-snake.html" class="btn btn-sm">了解更多</a>
+                </div>
+
+                <!-- 蜜袋鼯 -->
+                <div class="pet-card">
+                    <div class="pet-image">
+                        <img src="images/sugar-glider.jpg" alt="蜜袋鼯">
+                    </div>
+                    <h3>蜜袋鼯</h3>
+                    <p>蜜袋鼯是一种有袋类动物，来自澳大利亚。它们体型小巧，善于滑翔，性格活泼，是受欢迎的小型哺乳动物宠物。</p>
+                    <a href="sugar-glider.html" class="btn btn-sm">了解更多</a>
+                </div>
+
+                <!-- 非洲迷你刺猬 -->
+                <div class="pet-card">
+                    <div class="pet-image">
+                        <img src="images/hedgehog.jpg" alt="非洲迷你刺猬">
+                    </div>
+                    <h3>非洲迷你刺猬</h3>
+                    <p>非洲迷你刺猬是一种小型刺猬，体型小巧，性格温顺，适合作为宠物饲养。它们需要特殊的饲养环境和饮食。</p>
+                    <a href="hedgehog.html" class="btn btn-sm">了解更多</a>
+                </div>
+
+                <!-- 仓鼠 -->
+                <div class="pet-card">
+                    <div class="pet-image">
+                        <img src="images/hamster.jpg" alt="仓鼠">
+                    </div>
+                    <h3>仓鼠</h3>
+                    <p>仓鼠是一种小型啮齿动物，体型小巧，性格活泼，易于饲养。它们有多种品种，如金丝熊、布丁仓鼠等。</p>
+                    <a href="hamster.html" class="btn btn-sm">了解更多</a>
+                </div>
+
+                <!-- 玄凤鹦鹉 -->
+                <div class="pet-card hidden">
+                    <div class="pet-image">
+                        <img src="images/cockatiel.jpg" alt="玄凤鹦鹉">
+                    </div>
+                    <h3>玄凤鹦鹉</h3>
+                    <p>玄凤鹦鹉是一种中型鹦鹉，以其美丽的羽毛和温顺的性格而闻名。它们善于模仿声音，是受欢迎的鸟类宠物。</p>
+                    <a href="cockatiel.html" class="btn btn-sm">了解更多</a>
+                </div>
+
+                <!-- 虎皮鹦鹉 -->
+                <div class="pet-card hidden">
+                    <div class="pet-image">
+                        <img src="images/budgerigar.jpg" alt="虎皮鹦鹉">
+                    </div>
+                    <h3>虎皮鹦鹉</h3>
+                    <p>虎皮鹦鹉是一种小型鹦鹉，以其虎皮状的羽毛而得名。它们性格活泼，易于饲养，是最受欢迎的鸟类宠物之一。</p>
+                    <a href="budgerigar.html" class="btn btn-sm">了解更多</a>
+                </div>
+
+                <!-- 六角恐龙 -->
+                <div class="pet-card hidden">
+                    <div class="pet-image">
+                        <img src="images/axolotl.jpg" alt="六角恐龙">
+                    </div>
+                    <h3>六角恐龙</h3>
+                    <p>六角恐龙是一种水生两栖动物，以其独特的外貌和再生能力而闻名。它们需要特殊的水生环境和饮食。</p>
+                    <a href="axolotl.html" class="btn btn-sm">了解更多</a>
+                </div>
+
+                <!-- 斗鱼 -->
+                <div class="pet-card hidden">
+                    <div class="pet-image">
+                        <img src="images/betta.jpg" alt="斗鱼">
+                    </div>
+                    <h3>斗鱼</h3>
+                    <p>斗鱼是一种热带淡水鱼，以其美丽的鳍和鲜艳的颜色而闻名。它们性格好斗，需要单独饲养。</p>
+                    <a href="betta.html" class="btn btn-sm">了解更多</a>
+                </div>
+
+                <!-- 柯尔鸭 -->
+                <div class="pet-card hidden">
+                    <div class="pet-image">
+                        <img src="images/call-duck.png" alt="柯尔鸭">
+                    </div>
+                    <h3>柯尔鸭</h3>
+                    <p>柯尔鸭是一种小型家鸭，以其可爱的外貌和温顺的性格而闻名。它们需要适当的户外活动空间和饮食。</p>
+                    <a href="call-duck.html" class="btn btn-sm">了解更多</a>
+                </div>
+
+                <!-- 芦丁鸡 -->
+                <div class="pet-card hidden">
+                    <div class="pet-image">
+                        <img src="images/quail.jpg" alt="芦丁鸡">
+                    </div>
+                    <h3>芦丁鸡</h3>
+                    <p>芦丁鸡是一种小型鸡类，以其产蛋能力和可爱的外貌而闻名。它们需要适当的饲养环境和饮食。</p>
+                    <a href="quail.html" class="btn btn-sm">了解更多</a>
+                </div>
+            </div>
+            <div class="text-center" style="margin-top: 40px;">
+                <button id="load-more" class="btn">查看更多</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>异宠科普网</h3>
+                    <p>探索奇妙的异宠世界，了解各种异宠的特点、饲养知识和护理技巧。</p>
+                </div>
+                <div class="footer-links">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="#pets">异宠介绍</a></li>
+                        <li><a href="login.html">登录/注册</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>联系我们</h4>
+                    <p><i class="fas fa-envelope"></i> contact@petpedia.com</p>
+                    <p><i class="fas fa-phone"></i> 123-456-7890</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 异宠科普网. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

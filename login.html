@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - 异宠科普网</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-left">
+                <button class="back-button" onclick="window.history.back()">
+                    <i class="fas fa-arrow-left"></i> 返回
+                </button>
+                <div class="logo">
+                    <a href="index.html">异宠科普网</a>
+                </div>
+            </div>
+            <div class="navbar-center">
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="搜索异宠...">
+                    <button id="search-btn" class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+            <div class="navbar-right">
+                <ul class="nav-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="index.html#pets">异宠介绍</a></li>
+                    <li><a href="login.html">登录</a></li>
+                    <li><a href="register.html">注册</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 登录区域 -->
+    <section class="auth-section">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <h2>用户登录</h2>
+                    <p>欢迎回到异宠科普网</p>
+                </div>
+                <div class="auth-form">
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="username">用户名</label>
+                            <input type="text" id="username" name="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">密码</label>
+                            <input type="password" id="password" name="password" required>
+                        </div>
+                        <div class="form-group">
+                            <label>拖动验证</label>
+                            <div class="drag-captcha" id="drag-captcha">
+                                <div class="captcha-background" id="captcha-background">
+                                    <div class="captcha-puzzle" id="captcha-puzzle"></div>
+                                </div>
+                                <div class="drag-slider" id="drag-slider">
+                                    <div class="drag-button" id="drag-button">
+                                        <i class="fas fa-th"></i>
+                                    </div>
+                                    <div class="drag-text" id="drag-text">向右拖动滑块完成验证</div>
+                                </div>
+                                <input type="hidden" id="captcha" name="captcha" value="" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-block">登录</button>
+                        </div>
+                        <div class="form-footer">
+                            <p>还没有账号？ <a href="register.html">立即注册</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>异宠科普网</h3>
+                    <p>探索奇妙的异宠世界，了解各种异宠的特点、饲养知识和护理技巧。</p>
+                </div>
+                <div class="footer-links">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="index.html#pets">异宠介绍</a></li>
+                        <li><a href="login.html">登录</a></li>
+                        <li><a href="register.html">注册</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>联系我们</h4>
+                    <p><i class="fas fa-envelope"></i> contact@petpedia.com</p>
+                    <p><i class="fas fa-phone"></i> 123-456-7890</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 异宠科普网. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

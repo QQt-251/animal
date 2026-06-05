@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>六角恐龙 - 异宠科普网</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-left">
+                <button class="back-button" onclick="window.history.back()">
+                    <i class="fas fa-arrow-left"></i> 返回
+                </button>
+                <div class="logo">
+                    <a href="index.html">异宠科普网</a>
+                </div>
+            </div>
+            <div class="navbar-center">
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="搜索异宠...">
+                    <button id="search-btn" class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+            <div class="navbar-right">
+                <ul class="nav-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="index.html#pets">异宠介绍</a></li>
+                    <li><a href="login.html">登录</a></li>
+                    <li><a href="register.html">注册</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 异宠详情区域 -->
+    <section class="pet-detail-section">
+        <div class="container">
+            <!-- 顶部：图片 + 名字 -->
+            <div class="pet-detail-top">
+                <div class="pet-detail-image">
+                    <img src="images/axolotl.jpg" alt="六角恐龙">
+                </div>
+                <div class="pet-detail-name">
+                    <h1>六角恐龙</h1>
+                    <p>Axolotl</p>
+                    <button class="btn" onclick="playPetDetailVoice()">
+                        <i class="fas fa-volume-up"></i> 朗读介绍
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 下方：介绍内容 -->
+            <div class="pet-detail-info-box">
+                <div class="pet-detail-info">
+                    <h2>基本信息</h2>
+                    <ul class="info-list">
+                        <li><strong>学名：</strong>Ambystoma mexicanum</li>
+                        <li><strong>原产地：</strong>墨西哥</li>
+                        <li><strong>体型：</strong>成体全长约20-30厘米</li>
+                        <li><strong>寿命：</strong>人工饲养下可达10-15年</li>
+                        <li><strong>习性：</strong>水生，喜欢栖息在湖泊和河流中</li>
+                    </ul>
+                    
+                    <h2>饲养环境</h2>
+                    <p>六角恐龙需要一个宽敞、清洁的水生环境。建议使用较大的水族箱，水深保持在15-20厘米之间。水族箱内需要提供足够的空间让六角恐龙活动，以及一些 hiding places，让它们有安全感。</p>
+                    <p>此外，还需要提供一个凉爽的环境，温度保持在16-18℃之间。六角恐龙对温度变化非常敏感，过高的温度会导致它们的健康问题。</p>
+                    
+                    <h2>饮食</h2>
+                    <p>六角恐龙是肉食性动物，主要以小型水生动物为食。人工饲养下，可以喂食红虫、蚯蚓、小型鱼类等。</p>
+                    <p>为了保证营养均衡，建议定期在食物中添加钙粉和维生素粉。</p>
+                    
+                    <h2>护理技巧</h2>
+                    <ul class="care-tips">
+                        <li>保持饲养环境的清洁，定期更换水</li>
+                        <li>提供充足的氧气，可以使用气泵</li>
+                        <li>定期检查六角恐龙的健康状况，注意观察是否有异常行为或症状</li>
+                        <li>避免使用含有铜的药物，因为六角恐龙对铜非常敏感</li>
+                        <li>如果六角恐龙出现拒食、精神萎靡等症状，应及时咨询兽医</li>
+                    </ul>
+                    
+                    <h2>特点</h2>
+                    <p>六角恐龙是一种非常独特的水生两栖动物，它们具有再生能力，可以再生四肢、尾巴甚至部分器官。六角恐龙的外观非常独特，头部有六个角状的鳃，因此得名“六角恐龙”。此外，六角恐龙还有一种独特的行为，当它们感到威胁时，会分泌一种有毒的物质来保护自己。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>异宠科普网</h3>
+                    <p>探索奇妙的异宠世界，了解各种异宠的特点、饲养知识和护理技巧。</p>
+                </div>
+                <div class="footer-links">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="index.html#pets">异宠介绍</a></li>
+                        <li><a href="login.html">登录</a></li>
+                        <li><a href="register.html">注册</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>联系我们</h4>
+                    <p><i class="fas fa-envelope"></i> contact@petpedia.com</p>
+                    <p><i class="fas fa-phone"></i> 123-456-7890</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 异宠科普网. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // 全局语音对象
+        let detailSpeechInstance = null;
+
+        // 播放宠物详情语音
+        function playPetDetailVoice() {
+            if ('speechSynthesis' in window) {
+                // 停止之前的语音
+                if (detailSpeechInstance) {
+                    speechSynthesis.cancel();
+                }
+                
+                const content = document.querySelector('.pet-detail-info').textContent;
+                const utterance = new SpeechSynthesisUtterance(content);
+                utterance.lang = 'zh-CN';
+                utterance.rate = 1;
+                utterance.pitch = 1;
+                utterance.volume = 1;
+                
+                detailSpeechInstance = utterance;
+                speechSynthesis.speak(utterance);
+                
+                // 更新按钮状态
+                const button = event.target.closest('button');
+                if (button) {
+                    button.innerHTML = '<i class="fas fa-pause"></i> 暂停朗读';
+                    button.onclick = function() {
+                        pausePetDetailVoice();
+                    };
+                }
+            } else {
+                alert('您的浏览器不支持语音合成功能');
+            }
+        }
+
+        // 暂停宠物详情语音
+        function pausePetDetailVoice() {
+            if ('speechSynthesis' in window) {
+                speechSynthesis.cancel();
+                
+                // 更新按钮状态
+                const button = event.target.closest('button');
+                if (button) {
+                    button.innerHTML = '<i class="fas fa-volume-up"></i> 朗读介绍';
+                    button.onclick = function() {
+                        playPetDetailVoice();
+                    };
+                }
+            }
+        }
+    </script>
+</body>
+</html>

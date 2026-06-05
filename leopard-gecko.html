@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>豹纹守宫 - 异宠科普网</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-left">
+                <button class="back-button" onclick="window.history.back()">
+                    <i class="fas fa-arrow-left"></i> 返回
+                </button>
+                <div class="logo">
+                    <a href="index.html">异宠科普网</a>
+                </div>
+            </div>
+            <div class="navbar-center">
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="搜索异宠...">
+                    <button id="search-btn" class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+            <div class="navbar-right">
+                <ul class="nav-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="index.html#pets">异宠介绍</a></li>
+                    <li><a href="login.html">登录</a></li>
+                    <li><a href="register.html">注册</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 异宠详情区域 -->
+    <section class="pet-detail-section">
+        <div class="container">
+            <!-- 顶部：图片 + 名字 -->
+            <div class="pet-detail-top">
+                <div class="pet-detail-image">
+                    <img src="images/leopard-gecko.png" alt="豹纹守宫">
+                </div>
+                <div class="pet-detail-name">
+                    <h1>豹纹守宫</h1>
+                    <p>Leopard Gecko</p>
+                    <button class="btn" onclick="playPetDetailVoice()">
+                        <i class="fas fa-volume-up"></i> 朗读介绍
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 下方：介绍内容 -->
+            <div class="pet-detail-info-box">
+                <div class="pet-detail-info">
+                    <h2>基本信息</h2>
+                    <ul class="info-list">
+                        <li><strong>学名：</strong>Eublepharis macularius</li>
+                        <li><strong>原产地：</strong>巴基斯坦、印度、阿富汗、伊朗等地区</li>
+                        <li><strong>体型：</strong>成体全长约18-25厘米</li>
+                        <li><strong>寿命：</strong>人工饲养下可达10-20年</li>
+                        <li><strong>习性：</strong>夜行性，喜欢栖息在干燥的岩石和沙漠地区</li>
+                    </ul>
+                    
+                    <h2>饲养环境</h2>
+                    <p>豹纹守宫需要一个干燥、温暖的饲养环境。建议使用玻璃或塑料饲养箱，底部铺设爬虫沙或报纸作为垫材。饲养箱内需要提供一个温暖区（30-32℃）和一个凉爽区（24-26℃），以便守宫可以自行调节体温。</p>
+                    <p>此外，还需要提供一个 hideout（躲藏处），让守宫有安全感。可以使用岩石洞穴、椰子壳或专门的爬虫躲藏盒。</p>
+                    
+                    <h2>饮食</h2>
+                    <p>豹纹守宫是肉食性动物，主要以昆虫为食。人工饲养下，可以喂食蟋蟀、面包虫、大麦虫、杜比亚蟑螂等。建议每周喂食2-3次，每次喂食量以守宫在15分钟内吃完为宜。</p>
+                    <p>为了保证营养均衡，建议定期在食物上撒上爬虫钙粉和维生素粉。</p>
+                    
+                    <h2>护理技巧</h2>
+                    <ul class="care-tips">
+                        <li>保持饲养环境的清洁，定期更换垫材</li>
+                        <li>提供新鲜的饮用水，使用浅盘避免溺水</li>
+                        <li>定期检查守宫的健康状况，注意观察是否有异常行为或症状</li>
+                        <li>避免过度 handling，尤其是在守宫蜕皮期间</li>
+                        <li>如果守宫出现拒食、精神萎靡等症状，应及时咨询兽医</li>
+                    </ul>
+                    
+                    <h2>特点</h2>
+                    <p>豹纹守宫是一种非常适合初学者的爬行动物宠物，它们性格温顺，易于饲养，且外观美丽。豹纹守宫的尾巴具有储存脂肪的功能，当食物不足时，可以消耗尾巴中的脂肪维持生命。此外，豹纹守宫还有断尾再生的能力，当遇到危险时，会自动断尾以逃脱敌害，之后尾巴会重新生长，但新尾巴的外观会与原尾巴有所不同。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>异宠科普网</h3>
+                    <p>探索奇妙的异宠世界，了解各种异宠的特点、饲养知识和护理技巧。</p>
+                </div>
+                <div class="footer-links">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="index.html#pets">异宠介绍</a></li>
+                        <li><a href="login.html">登录</a></li>
+                        <li><a href="register.html">注册</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>联系我们</h4>
+                    <p><i class="fas fa-envelope"></i> contact@petpedia.com</p>
+                    <p><i class="fas fa-phone"></i> 123-456-7890</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 异宠科普网. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // 全局语音对象
+        let detailSpeechInstance = null;
+
+        // 播放宠物详情语音
+        function playPetDetailVoice() {
+            if ('speechSynthesis' in window) {
+                // 停止之前的语音
+                if (detailSpeechInstance) {
+                    speechSynthesis.cancel();
+                }
+                
+                const content = document.querySelector('.pet-detail-info').textContent;
+                const utterance = new SpeechSynthesisUtterance(content);
+                utterance.lang = 'zh-CN';
+                utterance.rate = 1;
+                utterance.pitch = 1;
+                utterance.volume = 1;
+                
+                detailSpeechInstance = utterance;
+                speechSynthesis.speak(utterance);
+                
+                // 更新按钮状态
+                const button = event.target.closest('button');
+                if (button) {
+                    button.innerHTML = '<i class="fas fa-pause"></i> 暂停朗读';
+                    button.onclick = function() {
+                        pausePetDetailVoice();
+                    };
+                }
+            } else {
+                alert('您的浏览器不支持语音合成功能');
+            }
+        }
+
+        // 暂停宠物详情语音
+        function pausePetDetailVoice() {
+            if ('speechSynthesis' in window) {
+                speechSynthesis.cancel();
+                
+                // 更新按钮状态
+                const button = event.target.closest('button');
+                if (button) {
+                    button.innerHTML = '<i class="fas fa-volume-up"></i> 朗读介绍';
+                    button.onclick = function() {
+                        playPetDetailVoice();
+                    };
+                }
+            }
+        }
+    </script>
+</body>
+</html>

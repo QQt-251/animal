@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>搜索结果 - 异宠科普网</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 搜索结果页面样式 */
+        .search-results-section {
+            padding: 80px 0;
+            background-color: #f9f9f9;
+        }
+
+        .search-results-container {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+        }
+
+        .search-header {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .search-header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .search-query {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        .search-result {
+            display: flex;
+            gap: 30px;
+            padding: 30px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .search-result:last-child {
+            border-bottom: none;
+        }
+
+        .result-image {
+            flex: 0 0 200px;
+            height: 150px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .result-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .result-content {
+            flex: 1;
+        }
+
+        .result-content h2 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .result-description {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .result-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .result-actions {
+            margin-top: 20px;
+        }
+
+        .voice-button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .voice-button:hover {
+            background-color: #45a049;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 0;
+            color: #999;
+        }
+
+        .no-results h2 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .no-results p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        /* 加载动画 */
+        .loading {
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #4CAF50;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-left">
+                <button class="back-button" onclick="window.history.back()">
+                    <i class="fas fa-arrow-left"></i> 返回
+                </button>
+                <div class="logo">
+                    <a href="index.html">异宠科普网</a>
+                </div>
+            </div>
+            <div class="navbar-center">
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="搜索异宠...">
+                    <button id="search-btn" class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+            <div class="navbar-right">
+                <ul class="nav-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="index.html#pets">异宠介绍</a></li>
+                    <li id="login-item"><a href="login.html" id="login-link">登录</a></li>
+                    <li id="register-item"><a href="register.html" id="register-link">注册</a></li>
+                    <li id="profile-item" style="display: none;"><a href="profile.html" id="profile-link">个人中心</a></li>
+                    <li id="logout-item" style="display: none;"><a href="#" id="logout-link" onclick="handleLogout()">退出登录</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 搜索结果区域 -->
+    <section class="search-results-section">
+        <div class="container">
+            <div class="search-results-container">
+                <div class="search-header">
+                    <h1>搜索结果</h1>
+                    <p class="search-query" id="search-query">正在搜索...</p>
+                </div>
+                <div id="search-results" class="search-results">
+                    <div class="loading">
+                        <div class="loading-spinner"></div>
+                        <p>正在生成AI搜索结果...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>异宠科普网</h3>
+                    <p>探索奇妙的异宠世界，了解各种异宠的特点、饲养知识和护理技巧。</p>
+                </div>
+                <div class="footer-links">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="index.html#pets">异宠介绍</a></li>
+                        <li><a href="login.html">登录/注册</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>联系我们</h4>
+                    <p><i class="fas fa-envelope"></i> contact@petpedia.com</p>
+                    <p><i class="fas fa-phone"></i> 123-456-7890</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 异宠科普网. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取URL参数中的搜索关键词
+            const urlParams = new URLSearchParams(window.location.search);
+            const searchTerm = urlParams.get('q');
+            
+            if (searchTerm) {
+                document.getElementById('search-query').textContent = `搜索: ${searchTerm}`;
+                generateSearchResults(searchTerm);
+            } else {
+                document.getElementById('search-query').textContent = '未指定搜索关键词';
+                displayNoResults();
+            }
+        });
+
+        // 生成搜索结果（仅显示语音介绍，无图片）
+        function generateSearchResults(searchTerm) {
+            const resultsContainer = document.getElementById('search-results');
+            
+            // 模拟AI生成结果
+            setTimeout(() => {
+                // AI生成的宠物信息
+                const petInfo = generateAIPetInfo(searchTerm);
+                
+                if (petInfo) {
+                    resultsContainer.innerHTML = `
+                        <div class="search-result">
+                            <div class="result-content">
+                                <h2>${petInfo.name}</h2>
+                                <p class="result-meta">
+                                    <span><i class="fas fa-tag"></i> ${petInfo.category}</span>
+                                    <span><i class="fas fa-info-circle"></i> AI 生成</span>
+                                </p>
+                                <p class="result-description">${petInfo.description}</p>
+                                <div class="result-actions">
+                                    <button class="voice-button" onclick="toggleVoice(this)">
+                                        <i class="fas fa-volume-up"></i> 朗读介绍
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    displayNoResults();
+                }
+            }, 1500);
+        }
+
+        // AI生成宠物信息（支持多种异宠）
+        function generateAIPetInfo(petName) {
+            // 扩展的异宠数据库
+            const petDatabase = {
+                // 蜥蜴类
+                '豹纹守宫': { name: '豹纹守宫', category: '爬行动物-蜥蜴', description: '豹纹守宫是一种小型蜥蜴，因其身上的豹纹图案而得名。它们原产于巴基斯坦、印度和阿富汗的干旱地区。豹纹守宫性格温顺，易于饲养，是适合初学者的爬行动物宠物。它们主要以昆虫为食，如蟋蟀、面包虫等。豹纹守宫需要一个温暖、干燥的饲养环境，配备加热垫和躲藏处。' },
+                '鬃狮蜥': { name: '鬃狮蜥', category: '爬行动物-蜥蜴', description: '鬃狮蜥是一种来自澳大利亚的中型蜥蜴，以其颈部的鬃毛状皮肤而闻名。它们性格温和，适应性强，是受欢迎的爬行动物宠物。鬃狮蜥是杂食性动物，主要以昆虫、蔬菜和水果为食。它们需要一个较大的饲养空间，配备UVB灯管和加热设备。' },
+                '绿鬣蜥': { name: '绿鬣蜥', category: '爬行动物-蜥蜴', description: '绿鬣蜥是一种大型树栖蜥蜴，原产于中南美洲。它们体型较大，颜色鲜艳，是受欢迎的爬行动物宠物。绿鬣蜥是草食性动物，主要以蔬菜和水果为食。它们需要一个高大的饲养箱，配备UVB灯管和充足的攀爬空间。' },
+                '蓝舌石龙子': { name: '蓝舌石龙子', category: '爬行动物-蜥蜴', description: '蓝舌石龙子是一种中型蜥蜴，以其蓝色的舌头而得名。它们性格温顺，容易驯服，是适合新手的爬行动物宠物。蓝舌石龙子是杂食性动物，主要以昆虫、蔬菜和水果为食。它们需要一个温暖、干燥的饲养环境。' },
+                
+                // 蛇类
+                '玉米蛇': { name: '玉米蛇', category: '爬行动物-蛇', description: '玉米蛇是一种无毒蛇，原产于北美洲。它们的体型适中，颜色多样，性格温顺，是非常适合作为宠物的蛇类。玉米蛇主要以小白鼠为食，每周喂食1-2次。它们需要一个安全、舒适的饲养箱，配备适当的温度和湿度控制。' },
+                '球蟒': { name: '球蟒', category: '爬行动物-蛇', description: '球蟒是一种中型蟒蛇，以其防御时会蜷缩成球状而得名。它们性格温顺，体型适中，是受欢迎的宠物蛇。球蟒是肉食性动物，主要以小型哺乳动物为食。它们需要一个温暖、安静的饲养环境。' },
+                '王蛇': { name: '王蛇', category: '爬行动物-蛇', description: '王蛇是一种中型无毒蛇，原产于北美洲。它们颜色多样，性格相对温顺，是受欢迎的宠物蛇。王蛇是肉食性动物，主要以其他蛇类、蜥蜴和小型哺乳动物为食。它们需要一个适当大小的饲养箱。' },
+                
+                // 小型哺乳动物
+                '蜜袋鼯': { name: '蜜袋鼯', category: '哺乳动物', description: '蜜袋鼯是一种小型有袋动物，来自澳大利亚。它们体型小巧，善于滑翔，性格活泼，是受欢迎的小型哺乳动物宠物。蜜袋鼯是杂食性动物，主要以水果、昆虫和专用饲料为食。它们需要一个宽敞的笼子，配备玩具和巢穴。' },
+                '非洲迷你刺猬': { name: '非洲迷你刺猬', category: '哺乳动物', description: '非洲迷你刺猬是近年来非常受欢迎的宠物刺猬品种。它们的体型小巧，性格相对温顺，气味较少。非洲迷你刺猬是杂食性动物，主要以猫粮、昆虫和水果为主。它们需要一个温暖、干燥的饲养环境，配备跑轮和躲避穴。' },
+                '仓鼠': { name: '仓鼠', category: '哺乳动物', description: '仓鼠是常见的小型宠物，种类繁多，如金丝熊、侏儒仓鼠等。它们饲养简单，繁殖容易，非常适合新手。仓鼠是杂食性动物，主要以专业仓鼠粮为主，偶尔喂食蔬菜水果。它们需要一个合适的笼子，配备跑轮和食盆。' },
+                '龙猫': { name: '龙猫', category: '哺乳动物', description: '龙猫学名毛丝鼠，是一种来自南美洲的小型啮齿动物。它们毛发柔软浓密，性格温顺，是受欢迎的宠物。龙猫是草食性动物，主要以干草和专用饲料为食。它们需要一个宽敞的笼子，配备跳板和玩具。' },
+                '荷兰猪': { name: '荷兰猪', category: '哺乳动物', description: '荷兰猪学名豚鼠，是一种小型啮齿动物。它们性格温顺，叫声可爱，是受欢迎的宠物。荷兰猪是草食性动物，主要以干草、蔬菜和专用饲料为食。它们需要一个宽敞的笼子，配备躲避屋和玩具。' },
+                
+                // 鸟类
+                '玄凤鹦鹉': { name: '玄凤鹦鹉', category: '鸟类', description: '玄凤鹦鹉是一种中型鹦鹉，原产于澳大利亚。它们性格温顺，善于模仿声音，是非常受欢迎的宠物鸟。玄凤鹦鹉主要以混合谷物、水果和蔬菜为主。它们需要较大的鸟笼，提供玩具和栖木。' },
+                '虎皮鹦鹉': { name: '虎皮鹦鹉', category: '鸟类', description: '虎皮鹦鹉是最常见的宠物鹦鹉品种，原产于澳大利亚。它们体型小巧，颜色鲜艳，学习能力强。虎皮鹦鹉主要以虎皮鹦鹉专用粮为主，可喂食蔬菜和水果。它们需要合适的鸟笼，提供玩具和栖木。' },
+                '牡丹鹦鹉': { name: '牡丹鹦鹉', category: '鸟类', description: '牡丹鹦鹉是一种小型鹦鹉，原产于非洲。它们颜色鲜艳，性格活泼，是受欢迎的宠物鸟。牡丹鹦鹉主要以混合谷物、水果和蔬菜为主。它们需要合适的鸟笼，提供玩具和栖木。' },
+                '柯尔鸭': { name: '柯尔鸭', category: '鸟类', description: '柯尔鸭是一种小型鸭品种，原产于英国。它们体型小巧，性格温顺，非常适合作为宠物鸭饲养。柯尔鸭是杂食性动物，主要以专门的鸭饲料和新鲜的蔬菜水果为主。它们需要适宜的水域空间。' },
+                '芦丁鸡': { name: '芦丁鸡', category: '鸟类', description: '芦丁鸡是利用鹌鹑突变系培育而成的微型鸡品种。它们的体型非常小巧，产蛋率高，适合家庭养殖。芦丁鸡是杂食性动物，主要以专业饲料为主，可喂食蔬菜和昆虫。它们需要保持饲养环境干燥清洁。' },
+                
+                // 两栖类
+                '六角恐龙': { name: '六角恐龙', category: '两栖动物', description: '六角恐龙学名墨西哥钝口螈，是一种独特的两栖动物。它们具有再生能力，外形可爱，深受爱好者喜爱。六角恐龙是肉食性动物，主要以红虫、鱼虾和专用饲料为主。它们需要水质清洁的水族箱，温度保持在15-20°C。' },
+                '东方蝾螈': { name: '东方蝾螈', category: '两栖动物', description: '东方蝾螈是一种小型两栖动物，原产于中国。它们颜色鲜艳，容易饲养，是受欢迎的两栖宠物。东方蝾螈是肉食性动物，主要以红虫、蚯蚓和小型昆虫为食。它们需要水陆两栖的饲养环境。' },
+                
+                // 鱼类
+                '斗鱼': { name: '斗鱼', category: '鱼类', description: '斗鱼原产于东南亚，以其绚丽的体色和优雅的鳍条著称。它们生性好斗，但饲养简单，适合水族箱养殖。斗鱼是肉食性动物，主要以专用饲料和活饵为主。它们需要水温保持在24-28°C，不需要过滤器，但需要定期换水。' },
+                '孔雀鱼': { name: '孔雀鱼', category: '鱼类', description: '孔雀鱼是一种小型热带鱼，以其绚丽的尾鳍而得名。它们繁殖能力强，颜色多样，是受欢迎的观赏鱼。孔雀鱼是杂食性动物，主要以专用饲料为主。它们需要水温保持在22-26°C的水族箱。' },
+                '红绿灯鱼': { name: '红绿灯鱼', category: '鱼类', description: '红绿灯鱼是一种小型热带鱼，原产于南美洲。它们颜色鲜艳，喜欢群游，是受欢迎的观赏鱼。红绿灯鱼是杂食性动物，主要以专用饲料为主。它们需要水温保持在22-28°C的水族箱。' },
+                
+                // 节肢动物
+                '智利火玫瑰蜘蛛': { name: '智利火玫瑰蜘蛛', category: '节肢动物', description: '智利火玫瑰蜘蛛是一种温顺的捕鸟蛛，原产于智利。它们颜色鲜艳，性格温和，是受欢迎的宠物蜘蛛。智利火玫瑰蜘蛛是肉食性动物，主要以昆虫为食。它们需要一个温暖、干燥的饲养环境，配备躲藏处。' },
+                '宠物蚂蚁': { name: '宠物蚂蚁', category: '节肢动物', description: '宠物蚂蚁是一种有趣的微型宠物，适合观察昆虫社会行为。它们需要一个蚂蚁工坊或蚁巢，提供食物和水。观察蚂蚁的生活习性是一种有趣的爱好。' },
+                
+                // 其他
+                '陆龟': { name: '陆龟', category: '爬行动物-龟类', description: '陆龟是一种长寿的爬行动物，品种多样如红腿陆龟、苏卡达陆龟等。它们性格温顺，寿命长，是受欢迎的宠物。陆龟是草食性动物，主要以蔬菜和水果为食。它们需要一个宽敞的饲养空间，配备UVB灯管。' },
+                '水龟': { name: '水龟', category: '爬行动物-龟类', description: '水龟是一种水生爬行动物，如巴西龟、草龟等。它们适合在水族箱中饲养，是常见的宠物。水龟是杂食性动物，主要以专用饲料、蔬菜和昆虫为食。它们需要水陆两栖的饲养环境。' }
+            };
+
+            // 首先检查精确匹配
+            if (petDatabase[petName]) {
+                return petDatabase[petName];
+            }
+
+            // 模糊匹配：检查是否包含关键词
+            for (const key of Object.keys(petDatabase)) {
+                if (key.includes(petName) || petName.includes(key)) {
+                    return petDatabase[key];
+                }
+            }
+
+            // 尝试分类匹配
+            const categoryKeywords = {
+                '蜥蜴': ['绿鬣蜥', '蓝舌石龙子', '鬃狮蜥', '豹纹守宫'],
+                '蛇': ['玉米蛇', '球蟒', '王蛇'],
+                '鹦鹉': ['玄凤鹦鹉', '虎皮鹦鹉', '牡丹鹦鹉'],
+                '鱼': ['斗鱼', '孔雀鱼', '红绿灯鱼'],
+                '龟': ['陆龟', '水龟'],
+                '刺猬': ['非洲迷你刺猬'],
+                '仓鼠': ['仓鼠'],
+                '蜜袋鼯': ['蜜袋鼯'],
+                '龙猫': ['龙猫'],
+                '六角恐龙': ['六角恐龙'],
+                '蜘蛛': ['智利火玫瑰蜘蛛']
+            };
+
+            for (const [category, pets] of Object.entries(categoryKeywords)) {
+                if (petName.includes(category)) {
+                    return petDatabase[pets[0]];
+                }
+            }
+
+            // 如果没有找到，返回一个通用的异宠介绍
+            return {
+                name: petName,
+                category: '异宠',
+                description: `${petName}是一种独特的异宠。异宠通常指非传统的宠物，如爬行动物、鸟类、小型哺乳动物等。它们各有独特的饲养需求和特点，适合有一定饲养经验的爱好者。如果你想了解更多关于${petName}的信息，建议查阅专业的饲养指南或咨询异宠饲养专家。`
+            };
+        }
+
+        // 全局语音对象和状态
+        let speechInstance = null;
+        let isSpeaking = false;
+
+        // 切换语音朗读（播放/停止）
+        function toggleVoice(button) {
+            if ('speechSynthesis' in window) {
+                // 如果正在播放，停止语音
+                if (isSpeaking) {
+                    speechSynthesis.cancel();
+                    isSpeaking = false;
+                    button.innerHTML = '<i class="fas fa-volume-up"></i> 朗读介绍';
+                } else {
+                    // 获取当前结果的描述文本
+                    const description = button.closest('.result-content').querySelector('.result-description').textContent;
+                    
+                    // 创建语音合成对象
+                    const utterance = new SpeechSynthesisUtterance(description);
+                    utterance.lang = 'zh-CN';
+                    utterance.rate = 1;
+                    utterance.pitch = 1;
+                    utterance.volume = 1;
+                    
+                    // 语音结束时重置状态
+                    utterance.onend = function() {
+                        isSpeaking = false;
+                        button.innerHTML = '<i class="fas fa-volume-up"></i> 朗读介绍';
+                    };
+                    
+                    utterance.onerror = function() {
+                        isSpeaking = false;
+                        button.innerHTML = '<i class="fas fa-volume-up"></i> 朗读介绍';
+                    };
+                    
+                    // 停止之前的语音
+                    if (speechInstance) {
+                        speechSynthesis.cancel();
+                    }
+                    
+                    speechInstance = utterance;
+                    speechSynthesis.speak(utterance);
+                    isSpeaking = true;
+                    button.innerHTML = '<i class="fas fa-pause"></i> 停止朗读';
+                }
+            } else {
+                alert('您的浏览器不支持语音合成功能');
+            }
+        }
+
+        // 显示无结果
+        function displayNoResults() {
+            const resultsContainer = document.getElementById('search-results');
+            resultsContainer.innerHTML = `
+                <div class="no-results">
+                    <h2>未找到相关结果</h2>
+                    <p>抱歉，我们无法找到与您搜索的内容相关的信息。</p>
+                    <button class="btn" onclick="window.history.back()">返回首页</button>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

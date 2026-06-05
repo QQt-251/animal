@@ -1,0 +1,802 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;  /* 盒模型：padding和border不增加元素宽度 */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;  /* 页面字体 */
+    line-height: 1.6;          /* 行高 */
+    color: #333;               /* 文字颜色（黑色）*/
+    background-color: #f9f9f9; /* 页面背景颜色（浅灰色）*/
+}
+
+a {
+    text-decoration: none;  /* 去掉链接下划线 */
+    color: inherit;        /* 继承父元素颜色 */
+}
+
+ul {
+    list-style: none;  /* 去掉列表项符号 */
+}
+
+.container {
+    width: 1200px;     /* 页面最大宽度 */
+    margin: 0 auto;    /* 居中对齐 */
+    padding: 0 20px;  /* 左右内边距 */
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* 导航栏 */
+.navbar {
+    background-color: #fff;                  /* 导航栏背景颜色（白色）*/
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);  /* 阴影效果 */
+    padding: 12px 0;                        /* 上下内边距 */
+    position: sticky;                       /* 粘性定位，滚动时固定在顶部 */
+    top: 0;
+    z-index: 1000;                          /* 层级，确保在其他元素之上 */
+    border-bottom: 3px solid #4CAF50;       /* 底部绿色边框 */
+}
+
+.navbar .container {
+    display: flex;               /* Flex布局 */
+    justify-content: space-between;  /* 两端对齐 */
+    align-items: center;         /* 垂直居中 */
+}
+
+.navbar-left {
+    display: flex;          /* Flex布局 */
+    align-items: center;    /* 垂直居中 */
+    gap: 20px;             /* 元素间距 */
+}
+
+.back-button {
+    background: none;               /* 透明背景 */
+    border: 1px solid #4CAF50;     /* 绿色边框 */
+    color: #4CAF50;                 /* 文字颜色（绿色）*/
+    padding: 6px 12px;             /* 内边距（上下6px，左右12px）*/
+    border-radius: 5px;             /* 圆角大小 */
+    cursor: pointer;                /* 鼠标指针变为手型 */
+    display: flex;                  /* Flex布局 */
+    align-items: center;            /* 垂直居中 */
+    gap: 5px;                      /* 图标与文字间距 */
+    font-size: 0.9rem;             /* 字体大小 */
+    transition: all 0.3s ease;     /* 过渡动画 */
+}
+
+.back-button:hover {
+    background-color: #4CAF50;  /* 悬停时背景变绿色 */
+    color: white;               /* 悬停时文字变白 */
+}
+
+.logo a {
+    font-size: 1.7rem;      /* Logo字体大小 */
+    font-weight: bold;      /* 加粗 */
+    color: #4CAF50;        /* 绿色 */
+}
+
+.navbar-center {
+    flex: 0 0 350px;  /* 固定宽度350px，不伸缩 */
+}
+
+.search-container {
+    display: flex;   /* Flex布局 */
+    gap: 5px;       /* 输入框和按钮间距 */
+    width: 100%;    /* 占满父容器宽度 */
+}
+
+.search-container input {
+    padding: 8px 12px;    /* 内边距 */
+    border: 1px solid #ddd;  /* 灰色边框 */
+    border-radius: 5px;     /* 圆角 */
+    flex: 1;               /* 占满剩余空间 */
+    font-size: 0.95rem;    /* 字体大小 */
+}
+
+.search-btn {
+    background-color: #4CAF50;        /* 背景颜色（绿色）*/
+    color: white;                      /* 文字颜色（白色）*/
+    border: none;                      /* 无边框 */
+    padding: 8px 15px;                /* 内边距 */
+    border-radius: 5px;                /* 圆角 */
+    cursor: pointer;                   /* 鼠标手型 */
+    white-space: nowrap;               /* 不换行 */
+    transition: background-color 0.3s ease;  /* 过渡动画 */
+}
+
+.search-btn:hover {
+    background-color: #45a049;  /* 悬停时颜色变深 */
+}
+
+.navbar-right {
+    display: flex;         /* Flex布局 */
+    align-items: center;   /* 垂直居中 */
+    width: 420px;         /* 固定宽度 */
+}
+
+.nav-links {
+    display: flex;              /* Flex布局 */
+    justify-content: space-between;  /* 均匀分布 */
+    width: 100%;               /* 占满宽度 */
+    margin: 0;
+    padding: 0;
+    list-style: none;           /* 无列表符号 */
+}
+
+.nav-links li {
+    margin: 0;
+}
+
+.nav-links a {
+    color: #333;                /* 文字颜色（黑色）*/
+    font-weight: 500;           /* 字体粗细 */
+    font-size: 1.1rem;          /* 字体大小 */
+    transition: color 0.3s ease; /* 过渡动画 */
+    text-decoration: none;       /* 无下划线 */
+}
+
+.nav-links a:hover {
+    color: #4CAF50;  /* 悬停时变绿色 */
+}
+
+/* 按钮样式 - 通用按钮 */
+.btn {
+    display: inline-block;        /* 行内块元素 */
+    background-color: #4CAF50;   /* 背景颜色（绿色）*/
+    color: white;                 /* 文字颜色（白色）*/
+    padding: 10px 30px;          /* 内边距（上下10px，左右30px）*/
+    border-radius: 5px;           /* 圆角大小 */
+    border: none;                 /* 无边框 */
+    cursor: pointer;              /* 鼠标手型 */
+    font-size: 1rem;             /* 字体大小 */
+    transition: background-color 0.3s ease;  /* 悬停过渡 */
+}
+
+.btn:hover {
+    background-color: #45a049;  /* 悬停时颜色变深 */
+}
+
+.btn-sm {
+    padding: 8px 20px;   /* 小号按钮内边距 */
+    font-size: 0.9rem;   /* 小号字体 */
+}
+
+.btn-block {
+    display: block;  /* 块级元素 */
+    width: 100%;     /* 占满宽度 */
+}
+
+/* 英雄区域 - 首页顶部横幅 */
+.hero {
+    background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);  /* 绿色渐变背景 */
+    color: white;                          /* 文字白色 */
+    padding: 100px 0;                     /* 上下内边距 */
+    text-align: center;                    /* 文字居中 */
+}
+
+.hero h1 {
+    font-size: 3rem;        /* 标题字体大小 */
+    margin-bottom: 20px;    /* 下边距 */
+    color: white;         /* 标题白色 */
+}
+
+.hero p {
+    font-size: 1.2rem;      /* 副标题字体大小 */
+    margin-bottom: 30px;    /* 下边距 */
+}
+
+/* 异宠展示区域 */
+.pets-section {
+    padding: 80px 0;   /* 上下内边距 */
+}
+
+.pets-section h2 {
+    text-align: center;    /* 居中 */
+    font-size: 2.5rem;    /* 标题大小 */
+    margin-bottom: 50px;  /* 下边距 */
+    color: #333;          /* 黑色文字 */
+}
+
+.pets-grid {
+    display: grid;                       /* Grid布局 */
+    grid-template-columns: repeat(3, 1fr);  /* 3列布局 */
+    gap: 30px;                          /* 卡片间距 */
+}
+
+.pet-card {
+    background-color: #fff;                 /* 白色背景 */
+    border-radius: 10px;                    /* 圆角 */
+    overflow: hidden;                       /* 隐藏超出部分 */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);  /* 阴影 */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;  /* 过渡动画 */
+}
+
+.pet-card:hover {
+    transform: translateY(-10px);              /* 悬停时上浮10px */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);  /* 悬停时阴影加深 */
+}
+
+.pet-card:hover .pet-image img {
+    transform: scale(1.1);  /* 悬停时图片放大 */
+}
+
+.pet-image {
+    height: 200px;       /* 图片区域高度 */
+    overflow: hidden;     /* 隐藏超出部分 */
+}
+
+.pet-image img {
+    width: 100%;         /* 宽度100% */
+    height: 100%;        /* 高度100% */
+    object-fit: cover;   /* 保持比例填充 */
+    transition: transform 0.3s ease;  /* 过渡动画 */
+}
+
+.pet-card h3 {
+    font-size: 1.3rem;   /* 宠物名字体大小 */
+    margin: 20px 20px 10px;  /* 外边距 */
+    color: #333;        /* 黑色文字 */
+}
+
+.pet-card p {
+    padding: 0 20px 20px;  /* 内边距 */
+    color: #666;            /* 灰色文字 */
+    font-size: 0.95rem;     /* 字体大小 */
+    line-height: 1.6;       /* 行高 */
+}
+
+.pet-card .btn {
+    margin: 0 20px 20px;  /* 按钮外边距 */
+}
+
+/* 登录/注册区域 */
+.auth-section {
+    padding: 80px 0;         /* 上下内边距 */
+    background-color: #f5f5f5;  /* 浅灰色背景 */
+}
+
+.auth-container {
+    max-width: 400px;                          /* 最大宽度 */
+    margin: 0 auto;                             /* 居中 */
+    background-color: #fff;                     /* 白色背景 */
+    border-radius: 10px;                        /* 圆角 */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);  /* 阴影 */
+    overflow: hidden;                           /* 隐藏超出部分 */
+}
+
+.auth-header {
+    background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);  /* 绿色渐变 */
+    color: white;              /* 白色文字 */
+    padding: 30px;             /* 内边距 */
+    text-align: center;        /* 居中 */
+}
+
+.auth-header h2 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.auth-header p {
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+.auth-form {
+    padding: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #333;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #4CAF50;
+    box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+}
+
+.captcha-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.captcha-image {
+    flex-shrink: 0;
+}
+
+.captcha-refresh {
+    background: none;
+    border: none;
+    color: #4CAF50;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.captcha-refresh:hover {
+    color: #45a049;
+}
+
+.form-footer {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.form-footer a {
+    color: #4CAF50;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.form-footer a:hover {
+    text-decoration: underline;
+}
+
+/* 拖动验证码 */
+.drag-captcha {
+    position: relative;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.captcha-background {
+    position: relative;
+    width: 100%;
+    height: 60px;
+    background-color: #f5f5f5;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    border: 1px solid #e0e0e0;
+}
+
+.captcha-puzzle {
+    position: absolute;
+    top: 50%;
+    left: 20px;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    background-color: #a5d6a7;
+    border: 2px solid #81c784;
+    border-radius: 3px;
+}
+
+.drag-slider {
+    position: relative;
+    width: 100%;
+    height: 40px;
+    background-color: #f5f5f5;
+    border-radius: 5px;
+    border: 1px solid #e0e0e0;
+}
+
+.drag-button {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    width: 45px;
+    height: 45px;
+    background-color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+    color: #4CAF50;
+    font-size: 16px;
+    border: 2px solid #e0e0e0;
+}
+
+.drag-button:hover {
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+}
+
+.drag-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 14px;
+    color: #666;
+    user-select: none;
+}
+
+.drag-success .drag-text {
+    color: #4CAF50;
+}
+
+.drag-success .drag-button {
+    background-color: #4CAF50;
+    color: #fff;
+    border-color: #4CAF50;
+}
+
+.drag-success .drag-slider {
+    background-color: rgba(76, 175, 80, 0.1);
+}
+
+/* 个人信息区域 */
+.profile-section {
+    padding: 80px 0;
+    background-color: #f5f5f5;
+}
+
+.profile-container {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.profile-header {
+    background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+    color: #fff;
+    padding: 30px;
+    text-align: center;
+}
+
+.profile-header h2 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.profile-content {
+    display: flex;
+}
+
+.profile-sidebar {
+    flex: 1;
+    width: 250px;
+    padding: 30px;
+    background-color: #f9f9f9;
+    border-right: 1px solid #eee;
+}
+
+.profile-avatar {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    font-size: 3rem;
+    color: #fff;
+}
+
+.profile-avatar h3 {
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.profile-nav li {
+    margin-bottom: 15px;
+}
+
+.profile-nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    border-radius: 5px;
+    color: #666;
+    transition: all 0.3s ease;
+}
+
+.profile-nav a:hover,
+.profile-nav li.active a {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.profile-nav i {
+    width: 20px;
+}
+
+.profile-main {
+    flex: 3;
+    padding: 30px;
+}
+
+.profile-tab h3 {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.favorites-list {
+    text-align: center;
+    padding: 40px;
+    color: #999;
+}
+
+/* 页脚 */
+.footer {
+    background-color: #2d2d2d;
+    color: #fff;
+    padding: 50px 0 25px;
+    border-top: 3px solid #4CAF50;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+}
+
+.footer-info,
+.footer-links,
+.footer-contact {
+    width: 32%;
+    padding: 0 15px;
+}
+
+.footer-info h3 {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 18px;
+    color: #4CAF50;
+}
+
+.footer-links h4,
+.footer-contact h4 {
+    font-size: 1.1rem;
+    margin-bottom: 18px;
+    color: #4CAF50;
+}
+
+.footer-info p {
+    color: #aaa;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+.footer-contact p {
+    color: #aaa;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+}
+
+.footer-links ul {
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links ul li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #aaa;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #4CAF50;
+}
+
+.footer-contact i {
+    margin-right: 10px;
+    color: #4CAF50;
+    font-size: 1rem;
+}
+
+.footer-bottom {
+    border-top: 1px solid #444;
+    padding-top: 25px;
+    text-align: center;
+    color: #888;
+    font-size: 0.85rem;
+}
+
+/* 异宠详情区域 */
+.pet-detail-section {
+    padding: 60px 0;
+    background-color: #f5f5f5;
+}
+
+.pet-detail-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.pet-detail-header h1 {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.pet-detail-header p {
+    font-size: 1.2rem;
+    color: #666;
+    font-style: italic;
+}
+
+.pet-detail-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.pet-detail-image {
+    position: relative;
+    overflow: hidden;
+    height: 350px;
+    border-radius: 10px;
+}
+
+.pet-detail-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.pet-detail-image:hover img {
+    transform: scale(1.05);
+}
+
+.pet-detail-name {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+    border-radius: 10px;
+    color: white;
+    padding: 20px;
+}
+
+.pet-detail-name h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.pet-detail-name p {
+    font-size: 1.2rem;
+    font-style: italic;
+    opacity: 0.9;
+}
+
+.pet-detail-name .btn {
+    margin-top: 20px;
+    background-color: white;
+    color: #4CAF50;
+}
+
+.pet-detail-name .btn:hover {
+    background-color: #f0f0f0;
+}
+
+.pet-detail-info-box {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+}
+
+.pet-detail-info-box h2 {
+    font-size: 1.4rem;
+    color: #4CAF50;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pet-detail-info-box h2::before {
+    content: '';
+    width: 4px;
+    height: 20px;
+    background-color: #4CAF50;
+    border-radius: 2px;
+}
+
+.pet-detail-info-box p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+.info-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 30px;
+}
+
+.info-list li {
+    padding: 12px 15px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    color: #444;
+    border-left: 4px solid #4CAF50;
+}
+
+.info-list li:last-child {
+    margin-bottom: 0;
+}
+
+.care-tips {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 30px;
+}
+
+.care-tips li {
+    padding: 10px 15px 10px 45px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    color: #444;
+    position: relative;
+}
+
+.care-tips li:last-child {
+    margin-bottom: 0;
+}
+
+.care-tips li::before {
+    content: '\f00c';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    left: 15px;
+    color: #4CAF50;
+    font-size: 1rem;
+}
+
+/* 隐藏类 */
+.hidden {
+    display: none;
+}

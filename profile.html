@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人信息 - 异宠科普网</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-left">
+                <button class="back-button" onclick="window.history.back()">
+                    <i class="fas fa-arrow-left"></i> 返回
+                </button>
+                <div class="logo">
+                    <a href="index.html">异宠科普网</a>
+                </div>
+            </div>
+            <div class="navbar-center">
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="搜索异宠...">
+                    <button id="search-btn" class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+            <div class="navbar-right">
+                <ul class="nav-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="index.html#pets">异宠介绍</a></li>
+                    <li><a href="profile.html">个人中心</a></li>
+                    <li><a href="#" id="logout">退出登录</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 个人信息区域 -->
+    <section class="profile-section">
+        <div class="container">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <h2>个人信息管理</h2>
+                    <p>管理您的个人资料和账户设置</p>
+                </div>
+                <div class="profile-content">
+                    <div class="profile-sidebar">
+                        <div class="profile-avatar">
+                            <div class="avatar">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                            <h3 id="user-name">用户名</h3>
+                        </div>
+                        <ul class="profile-nav">
+                            <li class="active"><a href="#profile-info"><i class="fas fa-user"></i> 个人资料</a></li>
+                            <li><a href="#account-settings"><i class="fas fa-cog"></i> 账户设置</a></li>
+                        </ul>
+                    </div>
+                    <div class="profile-main">
+                        <div id="profile-info" class="profile-tab">
+                            <h3>个人资料</h3>
+                            <form id="profile-form">
+                                <div class="form-group">
+                                    <label for="full-name">姓名</label>
+                                    <input type="text" id="full-name" name="full-name" value="">
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">手机号码</label>
+                                    <input type="tel" id="phone" name="phone" value="">
+                                </div>
+                                <div class="form-group">
+                                    <label for="bio">个人简介</label>
+                                    <textarea id="bio" name="bio" rows="4"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <button type="submit" class="btn btn-block">保存修改</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div id="account-settings" class="profile-tab" style="display: none;">
+                            <h3>账户设置</h3>
+                            <form id="account-form">
+                                <div class="form-group">
+                                    <label for="username">用户名</label>
+                                    <input type="text" id="username" name="username" value="">
+                                </div>
+                                <div class="form-group">
+                                    <label for="current-password">当前密码</label>
+                                    <input type="password" id="current-password" name="current-password">
+                                </div>
+                                <div class="form-group">
+                                    <label for="new-password">新密码</label>
+                                    <input type="password" id="new-password" name="new-password">
+                                </div>
+                                <div class="form-group">
+                                    <label for="confirm-new-password">确认新密码</label>
+                                    <input type="password" id="confirm-new-password" name="confirm-new-password">
+                                </div>
+                                <div class="form-group">
+                                    <button type="button" onclick="handleAccountUpdate()" class="btn btn-block">保存修改</button>
+                                </div>
+                                <div class="form-group">
+                                    <button type="button" onclick="exportUsersToFile()" class="btn btn-block">导出用户信息</button>
+                                </div>
+                                <div class="form-group">
+                                    <button type="button" onclick="importUsersFromFile()" class="btn btn-block">导入用户信息</button>
+                                </div>
+                                <div class="form-group">
+                                    <button type="button" onclick="clearUsers()" class="btn btn-block" style="background-color: #dc3545; border-color: #dc3545;">清空用户信息</button>
+                                </div>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>异宠科普网</h3>
+                    <p>探索奇妙的异宠世界，了解各种异宠的特点、饲养知识和护理技巧。</p>
+                </div>
+                <div class="footer-links">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="index.html#pets">异宠介绍</a></li>
+                        <li><a href="login.html">登录/注册</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>联系我们</h4>
+                    <p><i class="fas fa-envelope"></i> contact@petpedia.com</p>
+                    <p><i class="fas fa-phone"></i> 123-456-7890</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 异宠科普网. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
